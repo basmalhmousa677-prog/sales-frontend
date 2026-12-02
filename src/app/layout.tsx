@@ -1,45 +1,29 @@
 import type { Metadata } from "next";
+import { Cairo, Roboto } from "next/font/google";
+import { getI18n } from "@/shared/i18n/server";
+import { AppProviders } from "@/shared/providers/AppProviders";
+import { getCurrentCompany } from "@/shared/tenant/server";
 import "./globals.css";
-import Link from "next/link";
+
+// Cairo for Arabic, Roboto for English. Both load so mixed text (e.g. Arabic names
+// in the English UI) still renders well; globals.css picks the order by <html lang>.
+const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", display: "swap" });
+const roboto = Roboto({ subsets: ["latin"], variable: "--font-roboto", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Nawah - Sales",
-  description: "Sales Department",
+  title: { default: "Nawah", template: "%s | Nawah" },
+  description: "Nawah — AI agents for SME departments",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="ar" dir="rtl">
-      <body className="flex h-screen bg-gray-100">
-        {/* القائمة الجانبية */}
-        <aside className="w-64 bg-white shadow-md flex flex-col">
-          <div className="p-6 text-2xl font-bold text-blue-600 border-b">
-            Nawah Sales
-          </div>
-          <nav className="flex-1 p-4 space-y-2">
-            <Link href="/" className="block p-3 rounded hover:bg-gray-50 text-gray-700 font-medium">
-              العملاء المحتملين (Leads)
-            </Link>
-            <Link href="/pipeline" className="block p-3 rounded hover:bg-gray-50 text-gray-700 font-medium">
-              لوحة المبيعات (Pipeline)
-            </Link>
-            <Link href="/quotations" className="block p-3 rounded hover:bg-gray-50 text-gray-700 font-medium">
-              عروض الأسعار (Quotations)
-            </Link>
-            <Link href="/dashboard" className="block p-3 rounded hover:bg-gray-50 text-gray-700 font-medium">
-              لوحة التحكم (Dashboard)
-            </Link>
-          </nav>
-        </aside>
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const [{ locale, dir }, company] = await Promise.all([getI18n(), getCurrentCompany()]);
 
-        {/* محتوى الصفحة */}
-        <main className="flex-1 overflow-auto p-8">
+  return (
+    <html lang={locale} dir={dir} className={`${cairo.variable} ${roboto.variable}`}>
+      <body className="font-sans">
+        <AppProviders locale={locale} currency={company.currency}>
           {children}
-        </main>
+        </AppProviders>
       </body>
     </html>
   );
