@@ -32,6 +32,8 @@ export function getSalesNavigation({ t, features, counts }: NavInput): NavSectio
         { label: t.nav.quotations, href: salesRoutes.quotations, icon: FileText },
         { label: t.nav.followUps, href: salesRoutes.followUps, icon: CalendarCheck, badge: counts.overdueFollowUps, badgeTone: "danger" },
         { label: t.nav.customers, href: salesRoutes.customers, icon: Building2 },
+        { label: t.nav.leads, href: salesRoutes.pipeline, icon: SquareKanban },
+        { label: "إدارة الموظفين", href: salesRoutes.hrEmployees, icon: Users },//سطر جديد لإضافة رابط إدارة الموظفين (HR)
       ],
     },
     {
