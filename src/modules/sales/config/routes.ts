@@ -16,4 +16,5 @@ export const salesRoutes = {
   approvals: "/sales/approvals",
   audit: "/sales/audit",
   hrEmployees: "/hr/employees",//سطر جديد لإضافة رابط إدارة الموظفين (HR)
+  hrLeaves: "/hr/employees/leaves",//سطر جديد لإضافة رابط إدارة إجازات الموظفين (HR)
 } as const;

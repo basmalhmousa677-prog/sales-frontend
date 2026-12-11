@@ -22,6 +22,8 @@ const en: SalesMessages = {
     intake: "Smart intake",
     approvals: "Approvals",
     audit: "Agents & audit log",
+    hrEmployees: "HR Employees",
+    hrLeaves: "HR Leaves",
   },
 
   status: {

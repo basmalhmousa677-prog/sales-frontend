@@ -21,6 +21,8 @@ const ar = {
     intake: "الإدخال الذكي",
     approvals: "الاعتمادات",
     audit: "الوكلاء وسجل التدقيق",
+    hrEmployees: "إدارة الموظفين",
+    hrLeaves: "إدارة الإجازات",
   },
 
   status: {

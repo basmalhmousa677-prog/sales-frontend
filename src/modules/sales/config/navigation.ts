@@ -33,23 +33,24 @@ export function getSalesNavigation({ t, features, counts }: NavInput): NavSectio
         { label: t.nav.followUps, href: salesRoutes.followUps, icon: CalendarCheck, badge: counts.overdueFollowUps, badgeTone: "danger" },
         { label: t.nav.customers, href: salesRoutes.customers, icon: Building2 },
         { label: t.nav.leads, href: salesRoutes.pipeline, icon: SquareKanban },
-        { label: "إدارة الموظفين", href: salesRoutes.hrEmployees, icon: Users },//سطر جديد لإضافة رابط إدارة الموظفين (HR)
-      ],
-    },
-    {
-      title: t.nav.ai,
-      items: [
-        { label: t.nav.approvals, href: salesRoutes.approvals, icon: ShieldCheck, feature: "sales.approvals", badge: counts.pendingApprovals },
-        { label: t.nav.audit, href: salesRoutes.audit, icon: ScrollText, feature: "sales.audit" },
-        { label: t.nav.settings, href: salesRoutes.settings, icon: Settings2 },
-      ],
-    },
-  ];
+        { label: t.nav.hrEmployees, href: salesRoutes.hrEmployees, icon: Users },
+        { label: t.nav.hrLeaves, href: "/hr/leaves", icon: CalendarCheck },
+    ],
+  },
+  {
+    title: t.nav.ai,
+    items: [
+      { label: t.nav.approvals, href: salesRoutes.approvals, icon: ShieldCheck, feature: "sales.approvals" },
+      { label: t.nav.audit, href: salesRoutes.audit, icon: ScrollText, feature: "sales.audit" },
+      { label: t.nav.settings, href: salesRoutes.settings, icon: Settings2 },
+    ],
+  },
+];
 
-  return sections
-    .map((section) => ({
-      title: section.title,
-      items: section.items.filter((item) => enabled(item.feature)),
-    }))
-    .filter((section) => section.items.length > 0);
+return sections
+  .map((section) => ({
+    title: section.title,
+    items: section.items.filter((item) => enabled(item.feature)),
+  }))
+  .filter((section) => section.items.length > 0);
 }
