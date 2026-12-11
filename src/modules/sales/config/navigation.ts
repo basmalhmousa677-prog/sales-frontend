@@ -1,7 +1,7 @@
-import { Building2, CalendarCheck, FileText, LayoutDashboard, ScrollText, Settings2, ShieldCheck, SquareKanban, TrendingUp, Users } from "lucide-react";
+import { Briefcase, Building2, CalendarCheck, FileText, LayoutDashboard, ScrollText, Settings2, ShieldCheck, SquareKanban, TrendingUp, Users } from "lucide-react";
 import type { NavItem, NavSection, ShellBrand } from "@/shared/layout";
 import type { SalesMessages } from "../i18n";
-import { salesRoutes } from "./routes";
+import { salesRoutes } from "./routes" ;
 
 export function getSalesBrand(t: SalesMessages): ShellBrand {
   return { name: "Nawah", module: t.module };
@@ -43,6 +43,7 @@ export function getSalesNavigation({ t, features, counts }: NavInput): NavSectio
       { label: t.nav.approvals, href: salesRoutes.approvals, icon: ShieldCheck, feature: "sales.approvals" },
       { label: t.nav.audit, href: salesRoutes.audit, icon: ScrollText, feature: "sales.audit" },
       { label: t.nav.settings, href: salesRoutes.settings, icon: Settings2 },
+      { label: t.nav.hrRecruitment, href: "/hr/recruitment", icon: Briefcase },
     ],
   },
 ];

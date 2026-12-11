@@ -23,6 +23,7 @@ const ar = {
     audit: "الوكلاء وسجل التدقيق",
     hrEmployees: "إدارة الموظفين",
     hrLeaves: "إدارة الإجازات",
+    hrRecruitment: "إدارة التوظيف",
   },
 
   status: {

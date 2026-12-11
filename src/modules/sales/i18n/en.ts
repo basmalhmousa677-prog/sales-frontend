@@ -24,6 +24,7 @@ const en: SalesMessages = {
     audit: "Agents & audit log",
     hrEmployees: "HR Employees",
     hrLeaves: "HR Leaves",
+    hrRecruitment: "Recruitment",
   },
 
   status: {
